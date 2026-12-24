@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yeben2308.github.io/tikah-new/sitemap.xml
