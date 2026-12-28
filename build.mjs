@@ -13,7 +13,7 @@ const SITE_URL = (process.env.SITE_URL || 'https://www.tikah.co.il').replace(/\/
 const NOINDEX = '<meta name="robots" content="noindex">';
 const base = s => BASE ? s.replace(/((?:href|src|action|poster|data-src|data-base)=")\/(?!\/)/g, `$1${BASE}/`).replace(/url\(\//g, `url(${BASE}/`) : s;
 // טווח מספרים כמו 8–10 מתהפך בכתיבה מימין לשמאל, לכן הוא נעטף בכיוון קבוע
-const ranges = s => s.split(/(<script[\s\S]*?<\/script>|<[^>]+>)/).map((x, i) => i % 2 ? x : x.replace(/\d[\d/]*–\d[\d/]*/g, '<bdi dir="ltr">const write = (rel</bdi>')).join('');
+const ranges = s => s.split(/(<script[\s\S]*?<\/script>|<[^>]+>)/).map((x, i) => i % 2 ? x : x.replace(/\d[\d/]*–\d[\d/]*/g, m => `<bdi dir="ltr">${m}</bdi>`)).join('');
 const write = (rel, s) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 
 const search = `<form class="search" action="/search/" role="search"><label for="q">חיפוש באתר</label><span><input id="q" type="search" name="q" autocomplete="off"><button class="btn"><b>חיפוש</b></button></span></form>`;
